@@ -4,10 +4,9 @@ updates:
     directory: /src-tauri
     schedule:
       interval: weekly
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
+  # npm updates are disabled here because package.json references
+  # "@naghma/ui": "file:../naghma-core/packages/naghma-ui", which fails weekly
+  # in Dependabot with path_dependencies_not_reachable.
   - package-ecosystem: github-actions
     directory: /
     schedule:
